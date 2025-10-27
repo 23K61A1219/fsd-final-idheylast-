@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Array Object Example</title>
+</head>
+<body>
+
+<h2>Array Demo</h2>
+<button onclick="arrayDemo()">Show Array Operations</button>
+
+<p id="output"></p>
+
+<script>
+function arrayDemo() {
+    let fruits = ["Apple", "Banana", "Cherry"];
+    let length = fruits.length;
+    fruits.push("Date");
+    let popped = fruits.pop();
+    let joined = fruits.join(", ");
+    let index = fruits.indexOf("Banana");
+
+    let result = `Initial Length: ${length}<br>
+                  After push and pop: ${joined}<br>
+                  Popped Element: ${popped}<br>
+                  Index of Banana: ${index}`;
+    document.getElementById("output").innerHTML = result;
+}
+</script>
+
+</body>
+</html>

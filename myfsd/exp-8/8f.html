@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Denomination Calculator</title>
+</head>
+<body>
+    <h2>Bank Deposit Denomination Calculator</h2>
+    Enter Amount: <input type="number" id="amount" />
+    <button onclick="calculateDenomination()">Calculate</button>
+
+    <h3>Denominations:</h3>
+    <div id="result"></div>
+
+    <script>
+        function calculateDenomination() {
+            let amount = parseInt(document.getElementById("amount").value);
+            let denominations = [100, 50, 20, 10, 5, 2, 1];
+            let remaining = amount;
+            let result = "";
+
+            for (let i = 0; i < denominations.length; i++) {
+                let count = Math.floor(remaining / denominations[i]);
+                remaining = remaining % denominations[i];
+                if (count > 0) {
+                    result += count + " - " + denominations[i] + "'s<br>";
+                }
+            }
+
+            document.getElementById("result").innerHTML = result;
+        }
+    </script>
+</body>
+</html>

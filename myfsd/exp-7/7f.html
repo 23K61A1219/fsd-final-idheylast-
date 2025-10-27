@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Regex Object Example</title>
+</head>
+<body>
+
+<h2>Regex Demo</h2>
+<button onclick="regexDemo()">Test Regex</button>
+
+<p id="output"></p>
+
+<script>
+function regexDemo() {
+    let text = "The quick brown fox jumps over the lazy dog. THE QUICK BROWN FOX!";
+    let pattern = /quick/gi;
+    let result1 = pattern.test(text);
+    let result2 = text.match(pattern);
+    let result3 = text.search(pattern);
+    let result4 = text.replace(pattern, "slow");
+    let result5 = pattern.flags;
+    let result6 = pattern.source;
+
+    let output = `
+        Text: ${text}<br>
+        Pattern: /quick/gi<br>
+        test(): ${result1}<br>
+        match(): ${result2}<br>
+        search(): ${result3}<br>
+        replace(): ${result4}<br>
+        flags: ${result5}<br>
+        source: ${result6}
+    `;
+
+    document.getElementById("output").innerHTML = output;
+}
+</script>
+
+</body>
+</html>

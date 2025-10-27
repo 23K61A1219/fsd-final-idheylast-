@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Voter Eligibility</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 50%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #5c4040;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #8eb669;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Voter Information</h2>
+
+<div id="output"></div>
+
+<script>
+    let name = prompt("Enter your name:");
+    let ageInput = prompt("Enter your age:");
+    let age = parseInt(ageInput);
+
+    let canVote = (age >= 18) ? "Yes, you can vote" : "No, you cannot vote";
+
+    let tableHTML = `
+        <table>
+            <tr><th>Name</th><th>Age</th><th>Eligible to Vote?</th></tr>
+            <tr><td>${name}</td><td>${age}</td><td>${canVote}</td></tr>
+        </table>
+    `;
+
+    document.getElementById("output").innerHTML = tableHTML;
+</script>
+
+</body>
+</html>

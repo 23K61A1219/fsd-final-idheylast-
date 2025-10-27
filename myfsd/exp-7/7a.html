@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Document Object Example</title>
+</head>
+<body>
+
+<h1 id="heading">Hello World</h1>
+<button onclick="changeContent()">Change Content</button>
+<button onclick="showInfo()">Show Document Info</button>
+
+<p id="info"></p>
+
+<script>
+function changeContent() {
+    document.getElementById("heading").textContent = "Content Changed!";
+    document.body.style.backgroundColor = "lightblue";
+}
+
+function showInfo() {
+    let info = "Title: " + document.title + "<br>" +
+               "URL: " + document.URL + "<br>" +
+               "Domain: " + document.domain + "<br>" +
+               "Last Modified: " + document.lastModified;
+    document.getElementById("info").innerHTML = info;
+}
+</script>
+
+</body>
+</html>

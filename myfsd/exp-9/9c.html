@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Validation</title>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    Name: <input type="text" id="name"><br><br>
+    Mobile: <input type="text" id="mobile"><br><br>
+    Email: <input type="text" id="email"><br><br>
+    <button onclick="validate()">Submit</button>
+
+    <div id="result"></div>
+
+    <script>
+        function validate() {
+            let name = document.getElementById("name").value;
+            let mobile = document.getElementById("mobile").value;
+            let email = document.getElementById("email").value;
+            let messages = [];
+
+            let namePattern = /^[A-Za-z][A-Za-z0-9]{5,}$/;
+            let mobilePattern = /^[0-9]{10}$/;
+            let emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+            if(!namePattern.test(name)) messages.push("Invalid Name (Start with alphabet, min 6 chars, alphanumeric allowed).");
+            if(!mobilePattern.test(mobile)) messages.push("Invalid Mobile (Only 10 digits allowed).");
+            if(!emailPattern.test(email)) messages.push("Invalid Email (Format: xxxxxxx@xxxxxx.xxx).");
+
+            if(messages.length > 0) 
+                document.getElementById("result").innerHTML = messages.join("<br>");
+            else 
+                document.getElementById("result").innerHTML = "All fields are valid!";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>String Object Example</title>
+</head>
+<body>
+
+<h2>String Object Demo</h2>
+<button onclick="stringDemo()">Show String Operations</button>
+
+<p id="output"></p>
+
+<script>
+function stringDemo() {
+    let text = "Hello, JavaScript!";
+    let length = text.length;
+    let upper = text.toUpperCase();
+    let lower = text.toLowerCase();
+    let index = text.indexOf("JavaScript");
+    let sliced = text.slice(7, 17);
+    let replaced = text.replace("JavaScript", "World");
+    let splitArr = text.split(", ");
+
+    let result = `
+        Original Text: ${text}<br>
+        Length: ${length}<br>
+        Uppercase: ${upper}<br>
+        Lowercase: ${lower}<br>
+        Index of "JavaScript": ${index}<br>
+        Slice (7,17): ${sliced}<br>
+        Replace "JavaScript" with "World": ${replaced}<br>
+        Split by ", ": ${splitArr.join(" | ")}
+    `;
+    document.getElementById("output").innerHTML = result;
+}
+</script>
+
+</body>
+</html>

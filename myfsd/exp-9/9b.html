@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Operations</title>
+</head>
+<body>
+    <h2>Number Operations</h2>
+    Enter Number: <input type="number" id="number" />
+    <br><br>
+    <button onclick="showFactorial()">Factorial</button>
+    <button onclick="showFibonacci()">Fibonacci</button>
+    <button onclick="showPrimes()">Prime</button>
+    <button onclick="showPalindrome()">Palindrome</button>
+
+    <h3>Result:</h3>
+    <div id="result"></div>
+
+    <script>
+        function factorial(n) {
+            let fact = 1;
+            for (let i = 2; i <= n; i++) fact *= i;
+            return fact;
+        }
+
+        function fibonacci(n) {
+            let fib = [0, 1];
+            for (let i = 2; i <= n; i++) {
+                fib[i] = fib[i - 1] + fib[i - 2];
+            }
+            return fib.filter(num => num <= n).join(", ");
+        }
+
+        function isPrime(num) {
+            if (num < 2) return false;
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) return false;
+            }
+            return true;
+        }
+
+        function primeNumbers(n) {
+            let primes = [];
+            for (let i = 2; i <= n; i++) {
+                if (isPrime(i)) primes.push(i);
+            }
+            return primes.join(", ");
+        }
+
+        function isPalindrome(num) {
+            let str = num.toString();
+            let reversed = str.split("").reverse().join("");
+            return str === reversed ? "Yes" : "No";
+        }
+
+        function showFactorial() {
+            let n = parseInt(document.getElementById("number").value);
+            document.getElementById("result").innerHTML = `Factorial: ${factorial(n)}`;
+        }
+
+        function showFibonacci() {
+            let n = parseInt(document.getElementById("number").value);
+            document.getElementById("result").innerHTML = `Fibonacci Series: ${fibonacci(n)}`;
+        }
+
+        function showPrimes() {
+            let n = parseInt(document.getElementById("number").value);
+            document.getElementById("result").innerHTML = `Prime Numbers: ${primeNumbers(n)}`;
+        }
+
+        function showPalindrome() {
+            let n = parseInt(document.getElementById("number").value);
+            document.getElementById("result").innerHTML = `Is Palindrome: ${isPalindrome(n)}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Operations</title>
+</head>
+<body>
+    <h2>Number Operations</h2>
+    Enter Number: <input type="number" id="number" />
+    <button onclick="performOperations()">Submit</button>
+
+    <h3>Results:</h3>
+    <div id="result"></div>
+
+    <script>
+        function factorial(n) {
+            let fact = 1;
+            for (let i = 2; i <= n; i++) fact *= i;
+            return fact;
+        }
+
+        function fibonacci(n) {
+            let fib = [0, 1];
+            for (let i = 2; i <= n; i++) {
+                fib[i] = fib[i - 1] + fib[i - 2];
+            }
+            return fib.filter(num => num <= n).join(", ");
+        }
+
+        function isPrime(num) {
+            if (num < 2) return false;
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) return false;
+            }
+            return true;
+        }
+
+        function primeNumbers(n) {
+            let primes = [];
+            for (let i = 2; i <= n; i++) {
+                if (isPrime(i)) primes.push(i);
+            }
+            return primes.join(", ");
+        }
+
+        function isPalindrome(num) {
+            let str = num.toString();
+            let reversed = str.split("").reverse().join("");
+            return str === reversed ? "Yes" : "No";
+        }
+
+        function performOperations() {
+            let n = parseInt(document.getElementById("number").value);
+            let result = `
+                Factorial: ${factorial(n)}<br>
+                Fibonacci Series: ${fibonacci(n)}<br>
+                Prime Numbers: ${primeNumbers(n)}<br>
+                Is Palindrome: ${isPalindrome(n)}
+            `;
+            document.getElementById("result").innerHTML = result;
+        }
+    </script>
+</body>
+</html>

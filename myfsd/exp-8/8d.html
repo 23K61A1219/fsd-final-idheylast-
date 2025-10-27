@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Print Object Data</title>
+</head>
+<body>
+    <h2>Print Object Data</h2>
+    <button onclick="printForIn()">For-In Loop</button>
+    <button onclick="printForEach()">forEach Loop</button>
+    <button onclick="printForOf()">For-Of Loop</button>
+
+    <h3>Result:</h3>
+    <div id="result"></div>
+
+    <script>
+        const person = {name: "Alice", age: 25, city: "Hyderabad"};
+
+        function printForIn() {
+            let output = '';
+            for (let key in person) {
+                output += key + ": " + person[key] + '<br>';
+            }
+            document.getElementById("result").innerHTML = "For-In Loop:<br>" + output;
+        }
+
+        function printForEach() {
+            let output = '';
+            Object.keys(person).forEach(key => {
+                output += key + ": " + person[key] + '<br>';
+            });
+            document.getElementById("result").innerHTML = "forEach Loop:<br>" + output;
+        }
+
+        function printForOf() {
+            let output = '';
+            for (let [key, value] of Object.entries(person)) {
+                output += key + ": " + value + '<br>';
+            }
+            document.getElementById("result").innerHTML = "For-Of Loop:<br>" + output;
+        }
+    </script>
+</body>
+</html>

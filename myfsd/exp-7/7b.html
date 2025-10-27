@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Window Object Example</title>
+</head>
+<body>
+
+<h2>Window Object Demo</h2>
+
+<button onclick="showSize()">Show Window Size</button>
+<button onclick="openNewWindow()">Open New Window</button>
+<button onclick="closeWindow()">Close New Window</button>
+
+<p id="output"></p>
+
+<script>
+let newWin;
+
+function showSize() {
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    document.getElementById("output").textContent = `Width: ${width}px, Height: ${height}px`;
+}
+
+function openNewWindow() {
+    newWin = window.open("", "", "width=400,height=300");
+    newWin.document.write("<h3>This is a new window</h3>");
+}
+
+function closeWindow() {
+    if(newWin && !newWin.closed) {
+        newWin.close();
+    }
+}
+</script>
+
+</body>
+</html>

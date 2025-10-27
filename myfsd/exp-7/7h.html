@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>User-Defined Object Example</title>
+</head>
+<body>
+
+<h2>User-Defined Object Demo</h2>
+<button onclick="createPerson()">Create and Display Person</button>
+
+<p id="output"></p>
+
+<script>
+function Person(firstName, lastName, age) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this._age = age;
+
+    this.getFullName = function() {
+        return this.firstName + " " + this.lastName;
+    };
+
+    this.display = function() {
+        return `Name: ${this.getFullName()}<br>Age: ${this.age}`;
+    };
+}
+
+Object.defineProperty(Person.prototype, "age", {
+    get: function() {
+        return this._age;
+    },
+    set: function(value) {
+        if (value > 0 && value < 150) {
+            this._age = value;
+        } else {
+            this._age = 0;
+        }
+    }
+});
+
+function createPerson() {
+    let p = new Person("John", "Doe", 30);
+    p.age = 35;
+    document.getElementById("output").innerHTML = p.display();
+}
+</script>
+
+</body>
+</html>
